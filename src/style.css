@@ -1,0 +1,47 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  
+}
+
+body {
+  margin: 0;
+  font-family: Inter, 'Segoe UI', Arial;
+  background-color: rgb(244, 245, 249); 
+}
+
+:root {
+  /* blocks-colors */
+  --main-block-color: white;
+  --main-border-color: rgb(226, 232, 240);
+  --main-accent-block-color: #eef2f6;
+
+  /* text */
+  --base-text-color: #64748B;
+  --primary-accent-text-color: #0F172A;
+  --secondary-accent-text-color: #475569;
+  --hover-text-color: #2563EB;
+
+  /* green-text */
+  --primary-green-text-color: #15803D;
+  --accent-green-text-color: #16A34A;
+
+  /* red-text */
+  --primary-red-text-color: #DC2626;
+  
+  /* yellow-text */
+  --primary-yel-text-color: #B45309;
+
+  /* status color */
+  --color-success: #16A34A;
+  --color-warning: #f59e0b;
+  --color-danger: #DC2626;
+  --color-accent: #2563EB;
+
+  --color-danger-accent: #fecaca;
+  --color-success-accent: #bbf7d0;
+}
+
+
+
