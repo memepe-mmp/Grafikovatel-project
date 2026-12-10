@@ -1,6 +1,7 @@
 <script setup>
 import KpiCard from './KpiCard.vue';
 import ActionButton from './ActionButton.vue';
+import ScheduleSwitcher from './ScheduleSwitcher.vue';
 </script>
 
 <template>
@@ -52,13 +53,7 @@ import ActionButton from './ActionButton.vue';
 
         <!-- Правая часть: переключатели графиков и кнопки действий -->
         <div class="kpi-actions">
-            <div class="schedule-switcher">
-                <button type="button" class="switch-btn switch-btn--active">
-                    График 1
-                </button>
-                <button type="button" class="switch-btn">График 2</button>
-                <button type="button" class="switch-btn switch-btn--draft">+ Черновик</button>
-            </div>
+            <ScheduleSwitcher></ScheduleSwitcher>
 
             <div class="action-buttons">
                 <ActionButton variant="dark">▶ Рассчитать ↻</ActionButton>
@@ -110,55 +105,6 @@ import ActionButton from './ActionButton.vue';
         display: flex;
         align-items: center;
         gap: 14px;
-    }
-
-    .schedule-switcher {
-        display: flex;
-        align-items: center;
-        padding: 3px;
-        background-color: rgb(241, 245, 249);
-        border: 1px solid var(--main-border-color);
-        border-radius: 8px;
-        gap: 4px;
-    }
-
-    .switch-btn {
-        white-space: nowrap;
-        padding: 7px 20px;
-        border: none;
-        border-radius: 6px;
-        background: transparent;
-        font-size: 12px;
-        font-weight: 500;
-        color: var(--secondary-accent-text-color);
-        cursor: pointer;
-    }
-
-    .switch-btn--active {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-        background-color: var(--main-block-color);
-        border: 1px solid rgb(203, 213, 225);
-        color: var(--primary-accent-text-color);
-        font-weight: 600;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-    }
-
-    /* Точка для активной вкладки */
-    .switch-btn--active::before {
-        content: "";
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background-color: var(--color-accent);
-        flex-shrink: 0;
-    }
-
-    .switch-btn--draft {
-        color: var(--hover-text-color);
-        font-weight: 600;
     }
 
     .action-buttons {
