@@ -2,6 +2,7 @@
 import KpiCard from './KpiCard.vue';
 import ActionButton from './ActionButton.vue';
 import ScheduleSwitcher from './ScheduleSwitcher.vue';
+
 </script>
 
 <template>
@@ -53,7 +54,7 @@ import ScheduleSwitcher from './ScheduleSwitcher.vue';
 
         <!-- Правая часть: переключатели графиков и кнопки действий -->
         <div class="kpi-actions">
-            <ScheduleSwitcher></ScheduleSwitcher>
+            <ScheduleSwitcher @select="(schedule) => $emit('select', schedule)"></ScheduleSwitcher>
 
             <div class="action-buttons">
                 <ActionButton variant="dark">▶ Рассчитать ↻</ActionButton>

@@ -1,3 +1,9 @@
+<script setup>
+    import { useRoute } from 'vue-router';
+
+    const route = useRoute()
+</script>
+
 <template>
   <header class="top-header">
     <div class="header-left">
@@ -11,16 +17,16 @@
     <nav class="main-nav">
         <ul class="nav-list">
             <li class="nav-item">
-                <a href="#" class="nav-link nav-link--active">Гант по ресурсам</a>
+                <RouterLink :to="route.params.scheduleId ? `/resources/${route.params.scheduleId}` : '/resources'" class="nav-link" active-class="nav-link--active">Гант по ресурсам</RouterLink>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link">Гант по заказам</a>
+                <RouterLink :to="route.params.scheduleId ? `/orders/${route.params.scheduleId}` : '/orders'" class="nav-link" active-class="nav-link--active">Гант по заказам</RouterLink>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link">Загрузка РЦ</a>
+                <RouterLink to="/capacity" class="nav-link" active-class="nav-link--active">Загрузка РЦ</RouterLink>
             </li>
             <li class="nav-item">
-                <a href="#" class="nav-link">ССЗ смены</a>
+                <RouterLink to="/shifts" class="nav-link" active-class="nav-link--active">ССЗ Смены</RouterLink>
             </li>
         </ul>
     </nav>

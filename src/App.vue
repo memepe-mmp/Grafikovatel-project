@@ -1,17 +1,28 @@
 <script setup>
+import { useRouter, useRoute } from 'vue-router';
 import AppTopHeader from './components/AppTopHeader.vue';
 import AppKpiPanel from './components/AppKpiPanel.vue';
-import BlockPlaceholder from './components/BlockPlaceholder.vue';
+import { computed } from 'vue';
+
+const route = useRoute()
+const router = useRouter()
+
+const showKpiPanel = computed(() => Boolean(route.meta.hasKpiPanel))
+
+function onScheduleSelect(schedule) {
+  const currentSection = route.path.split('/')[1] || 'resources'
+  router.push(`/${currentSection}/${schedule.id}`)
+}
+
 </script>
 
 <template>
   <div class="app-layout">
     <AppTopHeader></AppTopHeader>
-    <AppKpiPanel></AppKpiPanel>
+    <AppKpiPanel v-if="showKpiPanel" @select="onScheduleSelect"></AppKpiPanel>
 
     <main class="workspace">
-      <BlockPlaceholder title="Заказы на производство" />
-      <BlockPlaceholder title="Диаграмма Ганта - Оборудование (РЦ)" />
+      <RouterView />
     </main>
   </div>
 </template>
@@ -24,10 +35,9 @@ import BlockPlaceholder from './components/BlockPlaceholder.vue';
   }
 
   .workspace {
+    display: flex;
+    flex-direction: column;
     flex: 1;
-    display: grid;
-    grid-template-columns: 1.5fr 2fr;
-    gap: 12px;
-    padding: 0 14px;
   }
+
 </style>
