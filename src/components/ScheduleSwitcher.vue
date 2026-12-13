@@ -146,5 +146,12 @@ import { computed, ref } from 'vue';
     border: 1px solid var(--main-border-color);
     }
 
+    /* Адаптив под планшет */
+    @media(max-width: 765px) {
+        .schedule-list {
+            flex-direction: column;
+        }
+    }
+    
 </style>
 

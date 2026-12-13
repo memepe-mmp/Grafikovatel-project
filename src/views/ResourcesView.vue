@@ -26,4 +26,12 @@
         gap: 12px;
         padding: 0 14px;
     }
+
+    /* Адаптив под планшет */
+    @media (max-width: 820px) {
+        .workspace {
+            grid-template-columns: 1fr;
+            grid-template-rows: repeat(2, 2fr);
+        }
+    }
 </style>

@@ -1,5 +1,6 @@
 <script setup>
     import { useRoute } from 'vue-router';
+    import BurgerMenu from './BurgerMenu.vue';
 
     const route = useRoute()
 </script>
@@ -14,7 +15,9 @@
         <span class="workshop-badge">Цех №1 Механообработка</span>
     </div>
 
+
     <nav class="main-nav">
+        <BurgerMenu class="burger-links"></BurgerMenu>
         <ul class="nav-list">
             <li class="nav-item">
                 <RouterLink :to="route.params.scheduleId ? `/resources/${route.params.scheduleId}` : '/resources'" class="nav-link" active-class="nav-link--active">Гант по ресурсам</RouterLink>
@@ -56,6 +59,10 @@
         display: flex;
         align-items: center;
         gap: 12px;
+    }
+
+    .burger-links {
+        display: none;
     }
 
     .burger-btn {
@@ -180,6 +187,9 @@
     @media (max-width: 820px) {
         .nav-list {
             display: none;
+        }
+        .burger-links {
+            display: block;
         }
     }
 </style>
