@@ -1,11 +1,15 @@
 <script setup>
 import { computed, ref } from 'vue'; 
+import { useI18n } from 'vue-i18n';
+
     defineProps({
         disabled: {
             type: Boolean,
             default: false
         }
     })
+
+    const { t } = useI18n()
 
     const emit = defineEmits(["select"])
 
@@ -19,7 +23,7 @@ import { computed, ref } from 'vue';
         const nextNumber = schedules.value.length + 1;
         const newSchedule = {
             id: nextNumber,
-            title: `График ${nextNumber}`
+            title: t('schedule.scheduleSelected', { id: nextNumber })
         };
 
         schedules.value.push(newSchedule);
@@ -54,7 +58,7 @@ import { computed, ref } from 'vue';
         class="switch-btn switch-btn--draft"
         :disabled="disabled"
         @click="createDraft"
-        >+ Черновик</button>
+        >{{ t('actionButtons.draft') }}</button>
     </div>
 </template>
 

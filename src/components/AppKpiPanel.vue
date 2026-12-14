@@ -1,7 +1,10 @@
 <script setup>
-import KpiCard from './KpiCard.vue';
-import ActionButton from './ActionButton.vue';
-import ScheduleSwitcher from './ScheduleSwitcher.vue';
+    import KpiCard from './KpiCard.vue';
+    import ActionButton from './ActionButton.vue';
+    import ScheduleSwitcher from './ScheduleSwitcher.vue';
+    import { useI18n } from 'vue-i18n';
+
+    const { t } = useI18n()
 
 </script>
 
@@ -10,14 +13,14 @@ import ScheduleSwitcher from './ScheduleSwitcher.vue';
         <!-- Левая часть: Список KPI -->
         <ul class="kpi-list">
             <KpiCard
-                label="Всего заказов в плане"
+                :label="t('kpiHeader.totalInPlan')"
                 value="142"
-                badge="Выбр. 36"
+                :badge="t('kpiHeader.selected', { count: 36 } )"
                 badge-tone="neutral"
             />    
 
             <KpiCard
-                label="Заказов в срок"
+                :label="t('kpiHeader.onTime')"
                 value="128"
                 badge="90,1%"
                 badge-tone="green"
@@ -26,7 +29,7 @@ import ScheduleSwitcher from './ScheduleSwitcher.vue';
             />    
 
             <KpiCard
-                label="Срывов (просрочка)"
+                :label="t('kpiHeader.delays')"
                 value="14"
                 badge="9,9%"
                 badge-tone="red"
@@ -35,13 +38,13 @@ import ScheduleSwitcher from './ScheduleSwitcher.vue';
             />
 
             <KpiCard
-                label="Наладки и переналадки (ПЗВ)"
+                :label="t('kpiHeader.changeovers')"
                 value="18,5 ч"
                 dot-color="var(--color-warning)"
             />
 
             <KpiCard
-                label="Загрузка парка РЦ"
+                :label="t('kpiHeader.equipmentLoad')"
                 value="84%"
                 tone="blue"
             >
@@ -57,9 +60,9 @@ import ScheduleSwitcher from './ScheduleSwitcher.vue';
             <ScheduleSwitcher @select="(schedule) => $emit('select', schedule)"></ScheduleSwitcher>
 
             <div class="action-buttons">
-                <ActionButton variant="dark">▶ Рассчитать ↻</ActionButton>
-                <ActionButton variant="ok">✓ Коллизии: 0</ActionButton> 
-                <ActionButton variant="primary">Утвердить</ActionButton>
+                <ActionButton variant="dark">{{ t('actionButtons.calculate') }}</ActionButton>
+                <ActionButton variant="ok">{{ t('actionButtons.collisions') }}</ActionButton> 
+                <ActionButton variant="primary">{{ t('actionButtons.approve') }}</ActionButton>
             </div>
         </div>
     </section>

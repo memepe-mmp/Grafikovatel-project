@@ -1,6 +1,9 @@
 <script setup>
     import { useRoute } from 'vue-router';
     import BurgerMenu from './BurgerMenu.vue';
+    import { useI18n } from 'vue-i18n';
+
+    const { t } = useI18n()
 
     const route = useRoute()
 </script>
@@ -11,8 +14,8 @@
         <button type="button" class="burger-btn">
             ☰
         </button>
-        <span class="app-title">Графикователь</span>
-        <span class="workshop-badge">Цех №1 Механообработка</span>
+        <span class="app-title">{{ t('topHeader.title') }}</span>
+        <span class="workshop-badge">{{ t('topHeader.workshop') }}</span>
     </div>
 
 
@@ -20,25 +23,29 @@
         <BurgerMenu class="burger-links"></BurgerMenu>
         <ul class="nav-list">
             <li class="nav-item">
-                <RouterLink :to="route.params.scheduleId ? `/resources/${route.params.scheduleId}` : '/resources'" class="nav-link" active-class="nav-link--active">Гант по ресурсам</RouterLink>
+                <RouterLink :to="route.params.scheduleId ? `/resources/${route.params.scheduleId}` : '/resources'" class="nav-link" active-class="nav-link--active">
+                    {{ t('topHeader.nav.resources') }}</RouterLink>
             </li>
             <li class="nav-item">
-                <RouterLink :to="route.params.scheduleId ? `/orders/${route.params.scheduleId}` : '/orders'" class="nav-link" active-class="nav-link--active">Гант по заказам</RouterLink>
+                <RouterLink :to="route.params.scheduleId ? `/orders/${route.params.scheduleId}` : '/orders'" class="nav-link" active-class="nav-link--active">
+                    {{ t('topHeader.nav.orders') }}</RouterLink>
             </li>
             <li class="nav-item">
-                <RouterLink to="/capacity" class="nav-link" active-class="nav-link--active">Загрузка РЦ</RouterLink>
+                <RouterLink to="/capacity" class="nav-link" active-class="nav-link--active">
+                    {{ t('topHeader.nav.capacity') }}</RouterLink>
             </li>
             <li class="nav-item">
-                <RouterLink to="/shifts" class="nav-link" active-class="nav-link--active">ССЗ Смены</RouterLink>
+                <RouterLink to="/shifts" class="nav-link" active-class="nav-link--active">
+                    {{ t('topHeader.nav.shifts') }}</RouterLink>
             </li>
         </ul>
     </nav>
 
     <div class="header-right">
         <div class="user-info">
-            <span class="user-avatar"><p>ДП</p></span>
-            <span class="user-name">Диспетчер ПДБ</span>
-            <button type="button" class="logout-btn">Выход</button>
+            <span class="user-avatar"><p>{{ t('topHeader.user.initials') }}</p></span>
+            <span class="user-name">{{ t('topHeader.user.role') }}</span>
+            <button type="button" class="logout-btn">{{ t('topHeader.user.logout') }}</button>
         </div>
     </div>
   </header>
