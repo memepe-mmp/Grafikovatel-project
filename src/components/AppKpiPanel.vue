@@ -2,9 +2,6 @@
     import KpiCard from './KpiCard.vue';
     import ActionButton from './ActionButton.vue';
     import ScheduleSwitcher from './ScheduleSwitcher.vue';
-    import { useI18n } from 'vue-i18n';
-
-    const { t } = useI18n()
 
 </script>
 
@@ -13,14 +10,14 @@
         <!-- Левая часть: Список KPI -->
         <ul class="kpi-list">
             <KpiCard
-                :label="t('kpiHeader.totalInPlan')"
+                :label="$t('kpiHeader.totalInPlan')"
                 value="142"
-                :badge="t('kpiHeader.selected', { count: 36 } )"
+                :badge="$t('kpiHeader.selected', { count: 36 } )"
                 badge-tone="neutral"
             />    
 
             <KpiCard
-                :label="t('kpiHeader.onTime')"
+                :label="$t('kpiHeader.onTime')"
                 value="128"
                 badge="90,1%"
                 badge-tone="green"
@@ -29,7 +26,7 @@
             />    
 
             <KpiCard
-                :label="t('kpiHeader.delays')"
+                :label="$t('kpiHeader.delays')"
                 value="14"
                 badge="9,9%"
                 badge-tone="red"
@@ -38,13 +35,13 @@
             />
 
             <KpiCard
-                :label="t('kpiHeader.changeovers')"
+                :label="$t('kpiHeader.changeovers')"
                 value="18,5 ч"
                 dot-color="var(--color-warning)"
             />
 
             <KpiCard
-                :label="t('kpiHeader.equipmentLoad')"
+                :label="$t('kpiHeader.equipmentLoad')"
                 value="84%"
                 tone="blue"
             >
@@ -60,9 +57,9 @@
             <ScheduleSwitcher @select="(schedule) => $emit('select', schedule)"></ScheduleSwitcher>
 
             <div class="action-buttons">
-                <ActionButton variant="dark">{{ t('actionButtons.calculate') }}</ActionButton>
-                <ActionButton variant="ok">{{ t('actionButtons.collisions') }}</ActionButton> 
-                <ActionButton variant="primary">{{ t('actionButtons.approve') }}</ActionButton>
+                <ActionButton variant="dark">{{ $t('actionButtons.calculate') }}</ActionButton>
+                <ActionButton variant="ok">{{ $t('actionButtons.collisions') }}</ActionButton> 
+                <ActionButton variant="primary">{{ $t('actionButtons.approve') }}</ActionButton>
             </div>
         </div>
     </section>

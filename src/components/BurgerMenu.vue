@@ -1,9 +1,6 @@
 <script setup>
     import { useRoute } from 'vue-router';
     import { ref, onMounted, onUnmounted } from 'vue';
-    import { useI18n } from 'vue-i18n';
-
-    const { t } = useI18n()
 
     const route = useRoute()
 
@@ -35,19 +32,19 @@
                 <ul v-if="isOpen" class="nav-list">
                     <li class="nav-item">
                         <RouterLink :to="route.params.scheduleId ? `/resources/${route.params.scheduleId}` : '/resources'" class="nav-link" active-class="nav-link--active">
-                            {{ t('topHeader.nav.resources') }}</RouterLink>
+                            {{ $t('topHeader.nav.resources') }}</RouterLink>
                     </li>
                     <li class="nav-item">
                         <RouterLink :to="route.params.scheduleId ? `/orders/${route.params.scheduleId}` : '/orders'" class="nav-link" active-class="nav-link--active">
-                            {{ t('topHeader.nav.orders') }}</RouterLink>
+                            {{ $t('topHeader.nav.orders') }}</RouterLink>
                     </li>
                     <li class="nav-item">
                         <RouterLink to="/capacity" class="nav-link" active-class="nav-link--active">
-                            {{ t('topHeader.nav.capacity') }}</RouterLink>
+                            {{ $t('topHeader.nav.capacity') }}</RouterLink>
                     </li>
                     <li class="nav-item">
                         <RouterLink to="/shifts" class="nav-link" active-class="nav-link--active">
-                            {{ t('topHeader.nav.shifts') }}</RouterLink>
+                            {{ $t('topHeader.nav.shifts') }}</RouterLink>
                     </li>
                 </ul>
             </Transition>

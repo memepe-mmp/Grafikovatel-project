@@ -1,6 +1,5 @@
 <script setup>
 import { computed, ref } from 'vue'; 
-import { useI18n } from 'vue-i18n';
 
     defineProps({
         disabled: {
@@ -8,8 +7,6 @@ import { useI18n } from 'vue-i18n';
             default: false
         }
     })
-
-    const { t } = useI18n()
 
     const emit = defineEmits(["select"])
 
@@ -23,7 +20,7 @@ import { useI18n } from 'vue-i18n';
         const nextNumber = schedules.value.length + 1;
         const newSchedule = {
             id: nextNumber,
-            title: t('schedule.scheduleSelected', { id: nextNumber })
+            title: $t('schedule.scheduleSelected', { id: nextNumber })
         };
 
         schedules.value.push(newSchedule);
@@ -58,7 +55,7 @@ import { useI18n } from 'vue-i18n';
         class="switch-btn switch-btn--draft"
         :disabled="disabled"
         @click="createDraft"
-        >{{ t('actionButtons.draft') }}</button>
+        >{{ $t('actionButtons.draft') }}</button>
     </div>
 </template>
 

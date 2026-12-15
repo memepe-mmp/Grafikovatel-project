@@ -1,9 +1,6 @@
 <script setup>
     import { useRoute } from 'vue-router';
     import BurgerMenu from './BurgerMenu.vue';
-    import { useI18n } from 'vue-i18n';
-
-    const { t } = useI18n()
 
     const route = useRoute()
 </script>
@@ -14,8 +11,8 @@
         <button type="button" class="burger-btn">
             ☰
         </button>
-        <span class="app-title">{{ t('topHeader.title') }}</span>
-        <span class="workshop-badge">{{ t('topHeader.workshop') }}</span>
+        <span class="app-title">{{ $t('topHeader.title') }}</span>
+        <span class="workshop-badge">{{ $t('topHeader.workshop') }}</span>
     </div>
 
 
@@ -24,28 +21,28 @@
         <ul class="nav-list">
             <li class="nav-item">
                 <RouterLink :to="route.params.scheduleId ? `/resources/${route.params.scheduleId}` : '/resources'" class="nav-link" active-class="nav-link--active">
-                    {{ t('topHeader.nav.resources') }}</RouterLink>
+                    {{ $t('topHeader.nav.resources') }}</RouterLink>
             </li>
             <li class="nav-item">
                 <RouterLink :to="route.params.scheduleId ? `/orders/${route.params.scheduleId}` : '/orders'" class="nav-link" active-class="nav-link--active">
-                    {{ t('topHeader.nav.orders') }}</RouterLink>
+                    {{ $t('topHeader.nav.orders') }}</RouterLink>
             </li>
             <li class="nav-item">
                 <RouterLink to="/capacity" class="nav-link" active-class="nav-link--active">
-                    {{ t('topHeader.nav.capacity') }}</RouterLink>
+                    {{ $t('topHeader.nav.capacity') }}</RouterLink>
             </li>
             <li class="nav-item">
                 <RouterLink to="/shifts" class="nav-link" active-class="nav-link--active">
-                    {{ t('topHeader.nav.shifts') }}</RouterLink>
+                    {{ $t('topHeader.nav.shifts') }}</RouterLink>
             </li>
         </ul>
     </nav>
 
     <div class="header-right">
         <div class="user-info">
-            <span class="user-avatar"><p>{{ t('topHeader.user.initials') }}</p></span>
-            <span class="user-name">{{ t('topHeader.user.role') }}</span>
-            <button type="button" class="logout-btn">{{ t('topHeader.user.logout') }}</button>
+            <span class="user-avatar"><p>{{ $t('topHeader.user.initials') }}</p></span>
+            <span class="user-name">{{ $t('topHeader.user.role') }}</span>
+            <button type="button" class="logout-btn">{{ $t('topHeader.user.logout') }}</button>
         </div>
     </div>
   </header>
